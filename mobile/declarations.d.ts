@@ -4,3 +4,8 @@ declare module "*.svg" {
   const content: React.FC<SvgProps>;
   export default content;
 }
+
+declare module "*.webp" {
+  const image: import("react-native").ImageSourcePropType;
+  export default image;
+}

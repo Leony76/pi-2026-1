@@ -24,7 +24,8 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/check_in_med_logo.png",
+      "name": "Check-In Med"
     },
     "plugins": [
       "expo-router",

@@ -93,7 +93,7 @@ const ForgotPassword = (): React.JSX.Element => {
             </Text>
           </View>   
 
-          <Text className='font-nunito text-medroom-secondary'>
+          <Text className='font-nunito text-medroom-secondary text-center'>
             Para recuperar sua senha, informe o seu e-mail de cadastro
           </Text>
 

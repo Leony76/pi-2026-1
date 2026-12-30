@@ -16,17 +16,7 @@ export class ApiError extends Error {
 
 export class ApiService {
 
-  private static readonly defaultBaseUrl: string = Platform.select({
-    android : "http://192.168.0.5:3333",
-    ios     : "http://localhost:3333",
-    default : "http://localhost:3333",
-  }) ?? "http://localhost:3333";
-
-  private static readonly API_BASE_URL = 
-    process.env.EXPO_PUBLIC_API_URL 
-    || 
-    this.defaultBaseUrl
-  ;
+  private static readonly API_BASE_URL = process.env.EXPO_PUBLIC_API_URL;
 
   // ----< SEM AUTENTICAÇÃO REQUERIDA >
 

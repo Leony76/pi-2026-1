@@ -387,7 +387,7 @@ const NewPatient = (): React.JSX.Element => {
                 render={({ field: { onChange, value, onBlur } }) => (
                   <Input.Style2
                     icon={{ name: 'mail' }}
-                    maxLength={15}
+                    maxLength={255}
                     label='E-mail (opcional)'
                     onChange={onChange}
                     placeholder={{ text: 'exemplo@gmail.com'}}

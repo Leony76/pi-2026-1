@@ -1,5 +1,6 @@
 import { systemColors } from '@/constants/misc/systemColors.misc';
-import React from 'react'
+import React from 'react';
+import { Image, ImageSourcePropType } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 import type { IconName } from 'root/assets/icons/index';
 import { Icons } from 'root/assets/icons/index';
@@ -10,40 +11,40 @@ type Props = {
   sizes? : {
     width  : number;
     height : number;
-  }
+  };
 };
 
-/**
- * @param name Nome do ícone (baseado nas chaves do objeto Icons)
- * @param color Cor para aplicar ao ícone (funciona via tintColor)
- * @param sizes Dimensões do ícone [altura (height) e largura (width)]
- * @returns O componente de ícone renderizado com suporte a cor dinâmica.
- * @example 
- * ```tsx
- * <Icon
- * name="lock"
- * color="#1AAFB4"
- * sizes={{ height: 24, width: 24 }}
- * />
- * ```
- */
-
 const Icon = ({ name, color, sizes }: Props): React.JSX.Element | null => {
+  const icon = Icons[name];
 
-  const SvgIcon: React.FC<SvgProps> = Icons[name];
-  const finalColor = color || systemColors.primary;
+  const width = sizes?.width || 24;
+  const height = sizes?.height || 24;
 
-  if (!SvgIcon) {
-    return null;
+  if (!icon) return null;
+
+  if (typeof icon === 'function') {
+    const SvgIcon = icon as React.FC<SvgProps>;
+
+    return (
+      <SvgIcon
+        width={width}
+        height={height}
+        fill={color || systemColors.primary}
+      />
+    );
   }
 
   return (
-    <SvgIcon 
-      width={sizes?.width || 24} 
-      height={sizes?.height || 24}
-      fill={finalColor} 
-    />  
-  )
-}
+    <Image
+      source={icon as ImageSourcePropType}
+      style={{
+        width,
+        height,
+        ...(color ? { tintColor: color } : {}),
+      }}
+      resizeMode="contain"
+    />
+  );
+};
 
-export default Icon
+export default Icon;

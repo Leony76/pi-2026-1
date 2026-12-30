@@ -13,6 +13,7 @@ import { ApiError } from "@/services/api";
 import { AuthService } from "@/services/auth";
 import { useAuth } from "@/contexts/auth.context";
 import Toast from "@/components/ui/Toast"; 
+import Head from 'expo-router/head';
 
 const Login = (): React.JSX.Element => {
   const router = useRouter();
@@ -76,6 +77,10 @@ const Login = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>  
+      <Head>
+        <title>Login - Check-In Med</title>
+      </Head>
+
       <Toast
         message='Senha alterada com sucesso! Faça o login!' 
         visible={showSuccessToast} 
