@@ -13,6 +13,7 @@ import { UserService } from '@/services/user'
 import { useLoggedUserData } from '@/contexts/LoggedUserData.context'
 import { NewPasswordFormData, newPasswordSchema } from '@/schemas/newPassword.schema'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const NewPassword = (): React.JSX.Element => {
 
@@ -79,6 +80,10 @@ const NewPassword = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Nova senha - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Nova senha'
       description='Defina a nova senha'

@@ -11,6 +11,7 @@ import React, { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form';
 import { KeyboardAvoidingView, Platform, Text, View } from 'react-native'
 import { Button } from '@/components/button';
+import Head from 'expo-router/head';
 
 const ForgotPassword = (): React.JSX.Element => {
   const { 
@@ -63,6 +64,10 @@ const ForgotPassword = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Esqueci a senha - Check-In Med</title>
+      </Head>
+      
       <ErrorModal
         visible={showErrorModal}
         title="Erro na recuperação"

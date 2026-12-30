@@ -12,6 +12,7 @@ import { useAuth } from '@/contexts/auth.context'
 import { systemColors } from '@/constants/misc/systemColors.misc'
 import { EnterpriseDashboardResponse } from '@/types/metrics/enterpriseDashboardResponse.type'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const Actives = (): React.JSX.Element => {
 
@@ -96,6 +97,10 @@ const Actives = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Clientes ativos - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Clientes ativos'
       description='Listagem dos clientes ativos'

@@ -6,6 +6,7 @@ import { ApiError } from '@/services/api';
 import { AuthService } from '@/services/auth';
 import { formatTime } from '@/utils/formatTime';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
+import Head from 'expo-router/head';
 import React, { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
@@ -120,6 +121,10 @@ const VerifyResetCode = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Verificar código - Check-In Med</title>
+      </Head>
+
       <ErrorModal
         visible={showErrorModal}
         title="Erro na verificação"

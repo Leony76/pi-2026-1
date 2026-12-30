@@ -16,6 +16,7 @@ import { RoomService } from '@/services/rooms'
 import { Entypo } from '@expo/vector-icons'
 import { systemColors } from '@/constants/misc/systemColors.misc'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const Patients = (): React.JSX.Element => {
 
@@ -79,6 +80,10 @@ const Patients = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Meus pacientes - Check-In Med</title>
+      </Head>
+
       <Toast
         message={params.message as string}
         onClose={handleCloseToast}

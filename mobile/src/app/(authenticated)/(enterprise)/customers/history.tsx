@@ -12,6 +12,7 @@ import { useAuth } from '@/contexts/auth.context'
 import { systemColors } from '@/constants/misc/systemColors.misc'
 import { EnterpriseDashboardResponse } from '@/types/metrics/enterpriseDashboardResponse.type'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const History = (): React.JSX.Element => {
 
@@ -98,6 +99,10 @@ const History = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Histórico de clientes - Check-In Med</title>
+      </Head>
+      
       <SystemLayout
       title='Histórico de clientes'
       description='Listagem do histórico de clientes'

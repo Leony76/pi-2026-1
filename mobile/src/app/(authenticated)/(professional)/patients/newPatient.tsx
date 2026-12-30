@@ -24,6 +24,7 @@ import { CreatePatient } from '@/types/patient/createPatientWithAuth.type'
 import { combineDateAndTime } from '@/utils/combineDateAndTime'
 import { useLoggedUserData } from '@/contexts/LoggedUserData.context'
 import { formatHour } from '@/utils/formatHour'
+import Head from 'expo-router/head'
 
 const NewPatient = (): React.JSX.Element => {
 
@@ -324,6 +325,10 @@ const NewPatient = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Novo paciente - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Novo paciente'
       description='Preencha os dados'

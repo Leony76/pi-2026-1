@@ -14,6 +14,7 @@ import { ChangePasswordFormData, changePasswordSchema } from '@/schemas/changeCu
 import { UserService } from '@/services/user'
 import { useLoggedUserData } from '@/contexts/LoggedUserData.context'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const ChangePassword = (): React.JSX.Element => {
 
@@ -78,8 +79,12 @@ const ChangePassword = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Redefinir senha - Check-In Med</title>
+      </Head>
+
       <SystemLayout
-      title='Alterar senha'
+      title='Redefinir senha'
       description='Siga os procedimentos'
       tab='PROFILE'
       layoutType='PROFESSIONAL'   

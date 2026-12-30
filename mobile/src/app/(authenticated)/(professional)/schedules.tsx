@@ -15,6 +15,7 @@ import { AuthHandlers } from '@/types/auth/authHandlers.type'
 import { formatFullDayRange } from '@/utils/formatFullDayRange'
 import { Allocation } from '@/types/room/allocation.type'
 import { formatDate } from '@/utils/formatDate'
+import Head from 'expo-router/head'
 
 const schedules = (): React.JSX.Element => {
   const { token, refreshToken, updateTokens, signOut } = useAuth();
@@ -126,6 +127,10 @@ const schedules = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Meus horários - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Meus horários'
       description='Entradas, saídas, sessões'

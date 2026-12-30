@@ -27,6 +27,7 @@ import { RoomService } from '@/services/rooms'
 import Toast from '@/components/ui/Toast'
 import { UpdateRoom } from '@/types/room/updateRoom.type'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const EditRoom = (): React.JSX.Element => {
 
@@ -192,7 +193,10 @@ const EditRoom = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
-      
+      <Head>
+        <title>Editar dados da sala - Check-In Med</title>
+      </Head>
+
       { roomImage &&
         <ImageExpanded
           image={roomImage}
