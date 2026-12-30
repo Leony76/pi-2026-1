@@ -27,6 +27,7 @@ import { formatDate } from '@/utils/formatDate'
 import { formatDayMonth } from '@/utils/formatDayMonth'
 import { formatFullDayRange } from '@/utils/formatFullDayRange'
 import { getLastDayOfMonth } from '@/utils/getLastDayOfMonth'
+import Head from 'expo-router/head'
 
 const roomRentalWizard = (): React.JSX.Element => {
   const params = useLocalSearchParams()
@@ -263,6 +264,10 @@ const roomRentalWizard = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>{title} - Check-In Med</title>
+      </Head>
+
       <SystemLayout
         layoutType='PROFESSIONAL'
         tab='HOME'

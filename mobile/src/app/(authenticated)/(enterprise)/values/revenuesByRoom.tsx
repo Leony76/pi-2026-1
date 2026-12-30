@@ -12,6 +12,7 @@ import { AuthHandlers } from '@/types/auth/authHandlers.type'
 import { EnterpriseValuesResponse } from '@/types/metrics/enterpriseValuesResponse.type'
 import { priceFormat } from '@/utils/priceFormat'
 import { useRouter } from 'expo-router'
+import Head from 'expo-router/head'
 import React, { useEffect, useMemo, useState } from 'react'
 import { FlatList, View } from 'react-native'
 
@@ -105,6 +106,10 @@ const RevenuesByRoom = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Receitas por sala - Check-In Med</title>
+      </Head>
+
       {roomRevenueDetails && (
         <Modal.RoomRevenueDetails
           onRequestClose={() => setRoomRevenueDetails(null)}

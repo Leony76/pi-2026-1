@@ -22,6 +22,7 @@ import { getDisplayNameOrInitials } from '@/utils/getDisplayNameOrInitials'
 import { getColorByName } from '@/utils/getAvatarPlaceholderColorByName'
 import { PaymentService } from '@/services/payments'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const Profile = (): React.JSX.Element => {
 
@@ -120,6 +121,10 @@ const Profile = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Perfil - Check-In Med</title>
+      </Head>
+
       { profile?.displayImage &&
         <Modal.ImageExpanded
           image={profile.displayImage}

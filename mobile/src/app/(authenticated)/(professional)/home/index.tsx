@@ -10,6 +10,7 @@ import { RoomService } from '@/services/rooms';
 import ContentNotFound from '@/components/ui/ContentNotFound';
 import { useAuth } from '@/contexts/auth.context';
 import { AuthHandlers } from '@/types/auth/authHandlers.type';
+import Head from 'expo-router/head';
 
 const Home = (): React.JSX.Element => {
 
@@ -107,6 +108,10 @@ const Home = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Home - Check-In Med</title>
+      </Head>
+
       <SystemLayout 
       title={title} 
       description={description} 

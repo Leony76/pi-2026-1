@@ -10,6 +10,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { History as HistoryType } from '@/types/room/history.type'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const History = (): React.JSX.Element => {
 
@@ -57,6 +58,10 @@ const History = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Histórico - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Histórico'
       description='Histórico das consultas'

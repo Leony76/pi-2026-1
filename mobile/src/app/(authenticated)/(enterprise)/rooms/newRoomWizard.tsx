@@ -28,6 +28,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import ImageExpanded from '@/components/modal/ImageExpanded'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
 import { CreateRoomInput } from '@/types/room/createRoom.type'
+import Head from 'expo-router/head'
 
 const NewRoomWizard = (): React.JSX.Element => {
 
@@ -207,8 +208,11 @@ const NewRoomWizard = (): React.JSX.Element => {
   switch (wizardStep) {
     case 1:
       return (
-        <LayoutWrapper>
-          
+        <LayoutWrapper>       
+          <Head>
+            <title>Dados Básicos - Check-In Med</title>
+          </Head>
+
           { roomImage &&
             <ImageExpanded
               image={roomImage}
@@ -383,6 +387,10 @@ const NewRoomWizard = (): React.JSX.Element => {
     case 2:
       return (
         <LayoutWrapper>
+          <Head>
+            <title>Preços - Check-In Med</title>
+          </Head>
+
           <SystemLayout 
           title='Nova sala' 
           description={`Etapa ${wizardStep} de 3 - ${DESCRIPTION_INFOS_BY_WIZARD_STEP_MAP[wizardStep]}`} 
@@ -487,6 +495,10 @@ const NewRoomWizard = (): React.JSX.Element => {
     default:
       return (
         <LayoutWrapper>
+          <Head>
+            <title>Mobiliário - Check-In Med</title>
+          </Head>
+
           <SystemLayout 
           title='Nova sala' 
           description={`Etapa ${wizardStep} de 3 - ${DESCRIPTION_INFOS_BY_WIZARD_STEP_MAP[wizardStep]}`} 

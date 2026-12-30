@@ -10,6 +10,7 @@ import { PatientInfos } from '@/types/patient/patient.type'
 import { formatDate } from '@/utils/formatDate'
 import { formatHour } from '@/utils/formatHour'
 import { useLocalSearchParams, useRouter } from 'expo-router'
+import Head from 'expo-router/head'
 import React, { useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 
@@ -76,6 +77,10 @@ const NextSessions = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Próximas sessões - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Próximas sessões'
       description='Listagem das próximas sessões do paciente'

@@ -77,9 +77,9 @@ const seedRooms = [
   },
   {
     title: "Sala 03 - Premium",
-    displayImage: "https://cdn.cineart.com.br/cineart_411857079.jpg",
+    displayImage: "https://storage.clina.care/room_photo/529c30df-3334-41d1-bb8a-8e798d1883da",
     floor: "FIRST_FLOOR",
-    area: "69",
+    area: "20",
     characteristic: "AIR_CONDITIONER_PLUS_SOUNDPROOFED",
     isAvailable: false,
     prices: {
@@ -132,30 +132,51 @@ async function main() {
   for (const room of seedRooms) {
     const existingRoom = await prisma.room.findFirst({
       where: {
-        AND: [{ enterpriseOwnerId: enterpriseUser.id }, { title: room.title }],
+        enterpriseOwnerId: enterpriseUser.id,
+        title: room.title,
       },
     });
+
+    const roomData = {
+      title: room.title,
+      displayImage: room.displayImage,
+      floor: room.floor,
+      area: room.area,
+      characteristic: room.characteristic,
+      isAvailable: room.isAvailable,
+    };
+
+    let roomId;
 
     if (existingRoom) {
-      continue;
+      const updatedRoom = await prisma.room.update({
+        where: { id: existingRoom.id },
+        data: roomData,
+      });
+
+      roomId = updatedRoom.id;
+    } else {
+      const createdRoom = await prisma.room.create({
+        data: {
+          ...roomData,
+          enterpriseOwnerId: enterpriseUser.id,
+        },
+      });
+
+      roomId = createdRoom.id;
     }
 
-    const createdRoom = await prisma.room.create({
-      data: {
-        title: room.title,
-        displayImage: room.displayImage,
-        floor: room.floor,
-        area: room.area,
-        characteristic: room.characteristic,
-        isAvailable: room.isAvailable,
-        enterpriseOwnerId: enterpriseUser.id,
+    await prisma.roomPrice.upsert({
+      where: {
+        roomId,
       },
-    });
-
-    
-    await prisma.roomPrice.create({
-      data: {
-        roomId: createdRoom.id,
+      update: {
+        pricePerHour: room.prices.pricePerHour,
+        priceWeek: room.prices.priceWeek,
+        pricePerMonth: room.prices.pricePerMonth,
+      },
+      create: {
+        roomId,
         pricePerHour: room.prices.pricePerHour,
         priceWeek: room.prices.priceWeek,
         pricePerMonth: room.prices.pricePerMonth,

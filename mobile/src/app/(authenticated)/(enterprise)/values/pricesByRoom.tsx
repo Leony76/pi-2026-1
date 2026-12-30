@@ -14,6 +14,7 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { EnterpriseValuesResponse } from '@/types/metrics/enterpriseValuesResponse.type'
 import { EnterpriseService } from '@/services/enterprise'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const PricesByRoom = (): React.JSX.Element => {
   const router = useRouter();
@@ -107,6 +108,10 @@ const PricesByRoom = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Preços por sala - Check-In Med</title>
+      </Head>
+
       <SystemLayout
         title='Preços por sala'
         description='Listagem dos preços por sala'

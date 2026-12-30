@@ -16,6 +16,7 @@ import { useLoggedUserData } from '@/contexts/LoggedUserData.context'
 import { ApiError } from '@/services/api'
 import { UserService } from '@/services/user'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const Edit = (): React.JSX.Element => {
 
@@ -109,6 +110,10 @@ const Edit = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Editar dados - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Dados pessoais'
       description='Atualize suas informações'

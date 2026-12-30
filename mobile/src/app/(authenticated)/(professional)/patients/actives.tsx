@@ -8,6 +8,7 @@ import { PatientService } from '@/services/patients'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
 import { Patient } from '@/types/patient/patient.type'
 import { useRouter } from 'expo-router'
+import Head from 'expo-router/head'
 import React, { useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 
@@ -57,6 +58,10 @@ const ActivePatients = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Pacientes ativos - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Pacientes ativos'
       description='Listagem dos pacientes ativos'

@@ -12,6 +12,7 @@ import { EnterpriseService } from '@/services/enterprise'
 import { systemColors } from '@/constants/misc/systemColors.misc'
 import { EnterpriseDashboardResponse } from '@/types/metrics/enterpriseDashboardResponse.type'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const Home = (): React.JSX.Element => {
 
@@ -93,6 +94,10 @@ const Home = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Painel - Check-In Med</title>
+      </Head>
+
       <SystemLayout 
       title='Painel da empresa' 
       description={'Visão geral - hoje'} 

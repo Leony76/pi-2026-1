@@ -12,6 +12,7 @@ import { decrementHoursFromStringDate } from '@/utils/decrementHoursFromStringDa
 import { FetchProfessionalPaymentsHistory } from '@/types/payment/fetchProfessionalPaymentsHistory.type'
 import { PaymentService } from '@/services/payments'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const PaymentHistory = (): React.JSX.Element => {
 
@@ -64,6 +65,10 @@ const PaymentHistory = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Histórico de pagamentos - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Histórico de pagamentos'
       description='Histórico de suas transações'

@@ -12,6 +12,7 @@ import { EnterpriseService } from '@/services/enterprise'
 import { systemColors } from '@/constants/misc/systemColors.misc'
 import { EnterpriseDashboardResponse } from '@/types/metrics/enterpriseDashboardResponse.type'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
+import Head from 'expo-router/head'
 
 const OccupationRooms = (): React.JSX.Element => {
 
@@ -59,6 +60,7 @@ const OccupationRooms = (): React.JSX.Element => {
 
     return rooms.filter((room) => {
       const titleMatch = room.title.toLowerCase().includes(search);
+      ///@ts-ignore
       const occupantMatch = room.occupant?.toLowerCase().includes(search);
 
       return titleMatch || occupantMatch;
@@ -68,6 +70,10 @@ const OccupationRooms = (): React.JSX.Element => {
   if (isLoading) {
     return (
       <LayoutWrapper>
+        <Head>
+          <title>Ocupação por sala - Check-In Med</title>
+        </Head>
+
         <SystemLayout
         title='Ocupação por sala'
         description='Listagem das ocupações por sala'

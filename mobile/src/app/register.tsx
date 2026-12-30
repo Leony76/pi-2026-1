@@ -14,6 +14,7 @@ import { ApiError } from "@/services/api";
 import { AuthService } from "@/services/auth";
 import { useAuth } from "@/contexts/auth.context";
 import { formatCrmCrp } from "@/utils/formatCrmCrp";
+import Head from "expo-router/head";
 
 const Register = (): React.JSX.Element => {
  
@@ -75,6 +76,10 @@ const Register = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Cadastro - Check-In Med</title>
+      </Head>
+
       <ErrorModal
         visible={showErrorModal}
         title="Erro no cadastro"

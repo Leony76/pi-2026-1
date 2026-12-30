@@ -1,7 +1,7 @@
 import Lock from './lock.svg';
 import Mail from './mail.svg';
-import MedRoomBrand from './medRoom_logo.svg';
-import MedRoomBrandFromLoadingScreen from './medRoom_logo_from_loading_screen.svg';
+import MedRoomBrand from './check_in_med_logo_and_motto.webp';
+import MedRoomBrandFromLoadingScreen from './check_in_med_logo_and_motto_loading.webp';
 import OpenedEye from './opened_eye.svg';
 import PaperRoll from './paper_roll.svg';
 import Register from './register.svg';
@@ -55,6 +55,7 @@ import Misc from './misc.svg';
 
 import { FC } from "react";
 import { SvgProps } from "react-native-svg";
+import { ImageSourcePropType } from 'react-native';
 
 export const Icons = {
   lock           : Lock,
@@ -111,6 +112,6 @@ export const Icons = {
   tv             : TV, 
   x_circle       : XCircle,
   misc           : Misc,
-} satisfies Record<string, FC<SvgProps>>;
+} satisfies Record<string, FC<SvgProps> | ImageSourcePropType>;
 
 export type IconName = keyof typeof Icons;

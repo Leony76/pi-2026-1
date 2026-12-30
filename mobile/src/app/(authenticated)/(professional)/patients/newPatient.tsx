@@ -24,6 +24,7 @@ import { CreatePatient } from '@/types/patient/createPatientWithAuth.type'
 import { combineDateAndTime } from '@/utils/combineDateAndTime'
 import { useLoggedUserData } from '@/contexts/LoggedUserData.context'
 import { formatHour } from '@/utils/formatHour'
+import Head from 'expo-router/head'
 
 const NewPatient = (): React.JSX.Element => {
 
@@ -324,6 +325,10 @@ const NewPatient = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Novo paciente - Check-In Med</title>
+      </Head>
+
       <SystemLayout
       title='Novo paciente'
       description='Preencha os dados'
@@ -387,7 +392,7 @@ const NewPatient = (): React.JSX.Element => {
                 render={({ field: { onChange, value, onBlur } }) => (
                   <Input.Style2
                     icon={{ name: 'mail' }}
-                    maxLength={15}
+                    maxLength={255}
                     label='E-mail (opcional)'
                     onChange={onChange}
                     placeholder={{ text: 'exemplo@gmail.com'}}

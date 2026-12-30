@@ -11,6 +11,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { ErrorModal } from "@/components/modal";
 import { ApiError } from "@/services/api";
 import { AuthService } from "@/services/auth";
+import Head from "expo-router/head";
 
 const NewPassword = (): React.JSX.Element => {
   const params = useLocalSearchParams<{ token?: string }>();
@@ -77,6 +78,10 @@ const NewPassword = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Nova senha - Check-In Med</title>
+      </Head>
+
       <ErrorModal
         visible={showErrorModal}
         title="Erro ao redefinir senha"

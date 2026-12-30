@@ -12,6 +12,7 @@ import ContentNotFound from '@/components/ui/ContentNotFound'
 import { useAuth } from '@/contexts/auth.context'
 import { AuthHandlers } from '@/types/auth/authHandlers.type'
 import { Modal } from '@/components/modal'
+import Head from 'expo-router/head'
 
 const Rooms = (): React.JSX.Element => {
 
@@ -93,6 +94,10 @@ const Rooms = (): React.JSX.Element => {
 
   return (
     <LayoutWrapper>
+      <Head>
+        <title>Salas - Check-In Med</title>
+      </Head>
+
       { (toastVisible && urlParamsMessage) &&
         <Toast
           message={urlParamsMessage}
