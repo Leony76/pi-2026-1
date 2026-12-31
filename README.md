@@ -6,6 +6,8 @@ O **Check-In Med** permite que profissionais da saúde encontrem e reservem espa
 
 O sistema possui interfaces específicas para dois tipos de usuários: **Profissional** e **Enterprise (Administrador)**.
 
+Disponível para navegadores em dispositivos móveis e desktop.
+
 ---
 
 ## 📋 Funcionalidades
